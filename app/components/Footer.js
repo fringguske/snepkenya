@@ -23,7 +23,7 @@ export default function Footer() {
                     <h3>Contact Us</h3>
                     <p>P.O. BOX 1862, MACHAKOS</p>
                     <p>Gilgal Apartment</p>
-                    <p>Phone: 07000000000</p>
+                    <p>Phone: 0710170316/0720517870</p>
                 </div>
             </div>
             <div className={styles.copyright}>

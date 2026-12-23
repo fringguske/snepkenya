@@ -25,7 +25,7 @@ export default function Contact() {
 
                             <div className={styles.item}>
                                 <strong>Phone</strong>
-                                <p>07000000000</p>
+                                <p>0710170316/0720517870</p>
                             </div>
                         </div>
                     </div>

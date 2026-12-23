@@ -16,13 +16,15 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import ChatWidget from './components/ChatWidget'
 
+const showChatWidget = false
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body className={`${inter.variable} ${roboto.variable}`}>
         <Navbar />
         {children}
-        <ChatWidget />
+        {showChatWidget && <ChatWidget />}
         <Footer />
       </body>
     </html>

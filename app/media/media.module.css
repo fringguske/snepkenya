@@ -37,10 +37,16 @@ main > .banner {
 }
 .banner img {
   width: 100%;
-  aspect-ratio: 3/1;
+  aspect-ratio: 5/2;
+  max-height: 52svh;
   height: auto;
   object-fit: cover;
   display: block;
+}
+@media (max-width: 600px) {
+  .banner img {
+    aspect-ratio: 2/1;
+  }
 }
 .frame {
   aspect-ratio: 16/9;

@@ -40,14 +40,18 @@ function send({ url, fields }, blob, progress) {
       if (e.lengthComputable) progress(Math.round((e.loaded / e.total) * 100));
     };
     xhr.responseType = 'json';
-    xhr.onload = () =>
-      xhr.status === 200
-        ? resolve()
-        : reject(
-            new Error(
-              xhr.response?.error?.message || 'Cloudinary rejected the image.',
-            ),
-          );
+    xhr.onload = () => {
+      if (xhr.status === 200) return resolve();
+      const message = xhr.response?.error?.message;
+      if (xhr.status === 401 || /invalid signature|unknown api key/i.test(message)) {
+        return reject(
+          new Error(
+            'Cloudinary rejected the upload credentials. Check that the cloud name, API key and API secret match in Vercel Production, then redeploy.',
+          ),
+        );
+      }
+      reject(new Error(message || 'Cloudinary rejected the image.'));
+    };
     xhr.onerror = xhr.ontimeout = () =>
       reject(new Error('Upload interrupted. Check your connection.'));
     xhr.send(data);

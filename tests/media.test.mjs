@@ -66,3 +66,29 @@ test('Reject invalid upload requests before accessing the database', async () =>
     await assert.rejects(reserve({ ...valid, ...invalid }), { status: 400 });
   }
 });
+
+test('Staff uploads ignore whitespace pasted into Cloudinary settings', async (t) => {
+  const { authorize } = await import('../lib/media/cloud.js');
+  const { randomUUID, createHash } = await import('node:crypto');
+  const secret = randomUUID();
+  const settings = {
+    NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: ' sample ',
+    CLOUDINARY_API_KEY: ' key\n',
+    CLOUDINARY_API_SECRET: ' ' + secret + '\r\n',
+  };
+  for (const [name, value] of Object.entries(settings)) {
+    const previous = process.env[name];
+    t.after(() => {
+      if (previous === undefined) delete process.env[name];
+      else process.env[name] = previous;
+    });
+    process.env[name] = value;
+  }
+  t.mock.method(Date, 'now', () => 1798277662000);
+  const { fields, url } = authorize('snep/staff/a0404b78-1ea6-4cdb-9919-593096da398e');
+  assert.equal(url, 'https://api.cloudinary.com/v1_1/sample/image/upload');
+  assert.equal(fields.api_key, 'key');
+  const canonical =
+    'allowed_formats=jpg,jpeg,png,webp&asset_folder=snep/staff&overwrite=false&public_id=snep/staff/a0404b78-1ea6-4cdb-9919-593096da398e&timestamp=1798277662&transformation=c_limit,h_2400,w_2400';
+  assert.equal(fields.signature, createHash('sha256').update(canonical + secret).digest('hex'));
+});

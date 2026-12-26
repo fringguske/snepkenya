@@ -124,6 +124,8 @@
   accent-color: var(--primary-green);
   width: 100%;
 }
-.frame > img {
-  object-fit: contain;
+.card > img {
+  display: block;
+  width: 100%;
+  height: auto;
 }

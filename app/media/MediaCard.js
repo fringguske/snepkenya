@@ -72,14 +72,11 @@ export default function MediaCard({ item, children }) {
       {item.video_id ? (
         <VideoPlayer item={item} />
       ) : (
-        <div className={styles.frame}>
-          <Photo item={item} />
-        </div>
+        <Photo item={item} />
       )}
       <div className={styles.copy}>
         <small>
-          {kinds[item.kind]} · {item.category} ·{' '}
-          <time>{item.publish_date}</time>
+          {kinds[item.kind]} · {item.category}
         </small>
         <h3>{item.title}</h3>
         {item.description && <p>{item.description}</p>}

@@ -38,6 +38,7 @@ export default function Navbar() {
                     <li><Link href="/about" onClick={() => setIsMenuOpen(false)}>About Us</Link></li>
                     <li><Link href="/rlf" onClick={() => setIsMenuOpen(false)}>Membership & RLF</Link></li>
                     <li><Link href="/projects" onClick={() => setIsMenuOpen(false)}>Projects</Link></li>
+                    <li><Link href="/media" onClick={() => setIsMenuOpen(false)}>Media</Link></li>
                     <li><Link href="/contact" onClick={() => setIsMenuOpen(false)}>Contact</Link></li>
                     <li className={styles.staffItem}>
                         <a

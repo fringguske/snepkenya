@@ -1,3 +1,5 @@
+import Published from "../media/Published";
+export const dynamic="force-dynamic";
 import styles from './about.module.css';
 
 export default function About() {
@@ -94,6 +96,7 @@ export default function About() {
                     </p>
                 </div>
             </section>
+            <Published kind="staff" />
         </main>
     );
 }

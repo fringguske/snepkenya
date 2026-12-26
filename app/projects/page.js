@@ -1,3 +1,5 @@
+import Published from "../media/Published";
+export const dynamic="force-dynamic";
 import styles from './projects.module.css';
 
 export default function Projects() {
@@ -39,6 +41,7 @@ export default function Projects() {
                     ))}
                 </div>
             </div>
+            <Published kind="events" />
         </main>
     );
 }

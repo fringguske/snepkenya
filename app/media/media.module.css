@@ -33,6 +33,7 @@
   font-size: 1rem;
 }
 .banner img {
+  margin-bottom: var(--space-3);
   width: 100%;
   aspect-ratio: 3/1;
   height: auto;

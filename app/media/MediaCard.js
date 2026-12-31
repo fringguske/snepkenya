@@ -1,10 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- Cloudinary handles responsive delivery directly. */
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { kinds } from '@/lib/media/common.mjs';
 import styles from './media.module.css';
 
-export function Photo({ item, banner = false, alt = item.title }) {
+export function Photo({ item, banner = false, expanded = false, alt = item.title }) {
   const { secure_url: url, width, height } = item;
   const at = (w) =>
     url.replace('/upload/', '/upload/c_limit,w_' + w + ',f_auto,q_auto/');
@@ -20,7 +20,7 @@ export function Photo({ item, banner = false, alt = item.title }) {
         width ? widths.map((w) => at(w) + ' ' + w + 'w').join(', ') : undefined
       }
       sizes={
-        banner
+        expanded ? '100vw' : banner
           ? '(min-width:1200px) 1152px, 100vw'
           : '(min-width:1100px) 360px, (min-width:720px) 45vw, 100vw'
       }
@@ -66,7 +66,35 @@ export function VideoPlayer({ item }) {
     </div>
   );
 }
-export default function MediaCard({ item, children, showKind = true }) {
+function ExpandablePhoto({ item }) {
+  const viewer = useRef(null);
+  return (
+    <>
+      <button
+        type="button"
+        className={styles.thumbnail}
+        aria-label={`View full screen: ${item.title}`}
+        aria-haspopup="dialog"
+        onClick={() => viewer.current.showModal()}
+      >
+        <Photo item={item} />
+      </button>
+      <dialog
+        ref={viewer}
+        className={styles.viewer}
+        aria-label={item.title}
+        onClick={() => viewer.current.close()}
+      >
+        <Photo item={item} expanded />
+        <button type="button" className={styles.close} aria-label="Close photo">
+          ×
+        </button>
+      </dialog>
+    </>
+  );
+}
+
+export default function MediaCard({ item, children, showKind = true, expandable = false }) {
   const label = showKind
     ? `${kinds[item.kind]} · ${item.category}`
     : item.category?.trim().toLowerCase() === 'staff' ? '' : item.category;
@@ -74,6 +102,8 @@ export default function MediaCard({ item, children, showKind = true }) {
     <article className={styles.card}>
       {item.video_id ? (
         <VideoPlayer item={item} />
+      ) : expandable ? (
+        <ExpandablePhoto item={item} />
       ) : (
         <Photo item={item} />
       )}

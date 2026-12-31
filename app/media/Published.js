@@ -30,7 +30,12 @@ export default async function Published({ kind }) {
       )}
       <div className={styles.grid}>
         {items.map((item) => (
-          <MediaCard item={item} key={item.id} showKind={kind !== 'staff'} />
+          <MediaCard
+            item={item}
+            key={item.id}
+            showKind={kind !== 'staff'}
+            expandable={!kind}
+          />
         ))}
       </div>
     </section>

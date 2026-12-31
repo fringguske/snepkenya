@@ -25,12 +25,12 @@ export default async function Published({ kind }) {
     <section className={'container ' + styles.section}>
       {kind && (
         <h2 className="section-title">
-          {kind === 'staff' ? 'Our team' : 'Community activities'}
+          {kind === 'staff' ? 'Our Leadership' : 'Community activities'}
         </h2>
       )}
       <div className={styles.grid}>
         {items.map((item) => (
-          <MediaCard item={item} key={item.id} />
+          <MediaCard item={item} key={item.id} showKind={kind !== 'staff'} />
         ))}
       </div>
     </section>

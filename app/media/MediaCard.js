@@ -66,7 +66,10 @@ export function VideoPlayer({ item }) {
     </div>
   );
 }
-export default function MediaCard({ item, children }) {
+export default function MediaCard({ item, children, showKind = true }) {
+  const label = showKind
+    ? `${kinds[item.kind]} · ${item.category}`
+    : item.category?.trim().toLowerCase() === 'staff' ? '' : item.category;
   return (
     <article className={styles.card}>
       {item.video_id ? (
@@ -75,9 +78,7 @@ export default function MediaCard({ item, children }) {
         <Photo item={item} />
       )}
       <div className={styles.copy}>
-        <small>
-          {kinds[item.kind]} · {item.category}
-        </small>
+        {label && <small>{label}</small>}
         <h3>{item.title}</h3>
         {item.description && <p>{item.description}</p>}
         {children}

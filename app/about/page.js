@@ -15,6 +15,8 @@ export default function About() {
                 </div>
             </section>
 
+            <Published kind="staff" />
+
             <section className={`container ${styles.content}`}>
                 {/* Strategic Direction */}
                 <div className={styles.gridTwo}>
@@ -96,7 +98,6 @@ export default function About() {
                     </p>
                 </div>
             </section>
-            <Published kind="staff" />
         </main>
     );
 }
